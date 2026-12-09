@@ -1,0 +1,31 @@
+*> Naive implementaion of bubble sort
+IDENTIFICATION DIVISION.
+PROGRAM-ID. BUBBLE-SORT.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 WS-TABLE.
+   05 WS-NUM    PIC 9(2) OCCURS 8 TIMES.
+01 WS-I         PIC 9(2).
+01 WS-J         PIC 9(2).
+01 WS-TMP       PIC 9(2).
+
+PROCEDURE DIVISION.
+    MOVE "1300882742911673" TO WS-TABLE
+
+    *> bubble sort
+    PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 7
+        PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > 7
+            IF WS-NUM(WS-J) > WS-NUM(WS-J + 1)
+                MOVE WS-NUM(WS-J)     TO WS-TMP
+                MOVE WS-NUM(WS-J + 1) TO WS-NUM(WS-J)
+                MOVE WS-TMP           TO WS-NUM(WS-J + 1)
+            END-IF
+        END-PERFORM
+    END-PERFORM
+
+    PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > 8
+        DISPLAY WS-NUM(WS-I) " " WITH NO ADVANCING
+    END-PERFORM
+    DISPLAY " "
+    STOP RUN.
